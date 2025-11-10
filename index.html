@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group-3 Các Cuộc Cách Mạng Công Nghiệp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        /* Advanced animations and effects */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Space background animations */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        @keyframes shooting-star {
+            0% { 
+                transform: translateX(-100px) translateY(100px) rotate(45deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateX(calc(100vw + 100px)) translateY(-100px) rotate(45deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes planet-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes nebula-drift {
+            0%, 100% { transform: translateX(0) translateY(0) rotate(0deg); }
+            25% { transform: translateX(20px) translateY(-10px) rotate(90deg); }
+            50% { transform: translateX(0) translateY(-20px) rotate(180deg); }
+            75% { transform: translateX(-20px) translateY(-10px) rotate(270deg); }
+        }
+        
+        .space-background {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .space-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 160px 30px, #fff, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: twinkle 4s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+        
+        .space-background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 25px 25px, rgba(255,255,255,0.4), transparent),
+                radial-gradient(1px 1px at 75px 75px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 125px 25px, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1px 1px at 175px 75px, rgba(255,255,255,0.5), transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: twinkle 6s ease-in-out infinite alternate-reverse;
+            z-index: 1;
+        }
+        
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(45deg, #fff, transparent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff, -20px -20px 20px rgba(255,255,255,0.5);
+            animation: shooting-star 3s linear infinite;
+            z-index: 2;
+        }
+        
+        .shooting-star:nth-child(1) { 
+            top: 20%; 
+            animation-delay: 0s; 
+            animation-duration: 3s;
+        }
+        .shooting-star:nth-child(2) { 
+            top: 40%; 
+            animation-delay: 1s; 
+            animation-duration: 2.5s;
+        }
+        .shooting-star:nth-child(3) { 
+            top: 60%; 
+            animation-delay: 2s; 
+            animation-duration: 3.5s;
+        }
+        .shooting-star:nth-child(4) { 
+            top: 80%; 
+            animation-delay: 0.5s; 
+            animation-duration: 2.8s;
+        }
+        
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 2;
+        }
+        
+        .planet-1 {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #ee5a24);
+            top: 10%;
+            right: 10%;
+            animation: planet-rotate 20s linear infinite, float 8s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.3);
+        }
+        
+        .planet-2 {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 30% 30%, #74b9ff, #0984e3);
+            bottom: 20%;
+            left: 15%;
+            animation: planet-rotate 15s linear infinite reverse, float 6s ease-in-out infinite;
+            animation-delay: -2s;
+            box-shadow: 0 0 20px rgba(116, 185, 255, 0.3);
+        }
+        
+        .planet-3 {
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle at 30% 30%, #a29bfe, #6c5ce7);
+            top: 50%;
+            left: 5%;
+            animation: planet-rotate 25s linear infinite, float 10s ease-in-out infinite;
+            animation-delay: -4s;
+            box-shadow: 0 0 15px rgba(162, 155, 254, 0.3);
+        }
+        
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 1;
+        }
+        
+        .nebula-1 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.1), transparent);
+            top: 10%;
+            left: 20%;
+            animation: nebula-drift 30s ease-in-out infinite;
+        }
+        
+        .nebula-2 {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(116, 185, 255, 0.1), transparent);
+            bottom: 30%;
+            right: 25%;
+            animation: nebula-drift 25s ease-in-out infinite reverse;
+            animation-delay: -10s;
+        }
+        
+        .nebula-3 {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(162, 155, 254, 0.1), transparent);
+            top: 60%;
+            left: 60%;
+            animation: nebula-drift 35s ease-in-out infinite;
+            animation-delay: -15s;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 255, 255, 0.3); }
+            50% { box-shadow: 0 0 50px rgba(255, 255, 255, 0.6); }
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes slide-up {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        @keyframes scale-in {
+            from { 
+                opacity: 0; 
+                transform: scale(0.9); 
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1); 
+            }
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .video-hero {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 160px 30px, #fff, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: twinkle 4s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+        
+        .video-hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 25px 25px, rgba(255,255,255,0.4), transparent),
+                radial-gradient(1px 1px at 75px 75px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 125px 25px, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1px 1px at 175px 75px, rgba(255,255,255,0.5), transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: twinkle 6s ease-in-out infinite alternate-reverse;
+            z-index: 1;
+        }
+        
+        .video-container {
+            position: relative;
+            z-index: 2;
+            animation: slide-up 1s ease-out;
+        }
+        
+        .play-button {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            background: rgba(239, 68, 68, 0.9);
+        }
+        
+        .play-button:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 20px 40px rgba(239, 68, 68, 0.4);
+        }
+        
+        .glow-effect {
+            animation: pulse-glow 3s ease-in-out infinite;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .content-box {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(15px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.92));
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .content-box:hover::before {
+            left: 100%;
+        }
+        
+        .content-box:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2), 0 10px 20px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.95));
+        }
+        
+        .gradient-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .gradient-button:hover::before {
+            left: 100%;
+        }
+        
+        .gradient-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .stagger-animation {
+            animation: slide-up 0.8s ease-out;
+        }
+        
+        .stagger-animation:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-animation:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-animation:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-animation:nth-child(4) { animation-delay: 0.4s; }
+        
+        .modal-backdrop {
+            backdrop-filter: blur(8px);
+            background: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal-content {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: modalSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Hand animations */
+        @keyframes handPullLeft {
+            0% { 
+                transform: translateX(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { 
+                opacity: 1;
+                transform: translateX(-15px) rotate(-8deg) scale(1);
+            }
+            40% { 
+                transform: translateX(-35px) rotate(-12deg) scale(1.1);
+            }
+            70% { 
+                transform: translateX(-55px) rotate(-18deg) scale(1.05);
+            }
+            100% { 
+                transform: translateX(-70px) rotate(-25deg) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes handPullRight {
+            0% { 
+                transform: translateX(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { 
+                opacity: 1;
+                transform: translateX(15px) rotate(8deg) scale(1);
+            }
+            40% { 
+                transform: translateX(35px) rotate(12deg) scale(1.1);
+            }
+            70% { 
+                transform: translateX(55px) rotate(18deg) scale(1.05);
+            }
+            100% { 
+                transform: translateX(70px) rotate(25deg) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes handPullUp {
+            0% { 
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { 
+                opacity: 1;
+                transform: translateY(-15px) rotate(-8deg) scale(1);
+            }
+            40% { 
+                transform: translateY(-35px) rotate(-12deg) scale(1.1);
+            }
+            70% { 
+                transform: translateY(-55px) rotate(-18deg) scale(1.05);
+            }
+            100% { 
+                transform: translateY(-70px) rotate(-25deg) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes handPullDown {
+            0% { 
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { 
+                opacity: 1;
+                transform: translateY(15px) rotate(8deg) scale(1);
+            }
+            40% { 
+                transform: translateY(35px) rotate(12deg) scale(1.1);
+            }
+            70% { 
+                transform: translateY(55px) rotate(18deg) scale(1.05);
+            }
+            100% { 
+                transform: translateY(70px) rotate(25deg) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes handPullDiagonal1 {
+            0% { 
+                transform: translate(0, 0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { 
+                opacity: 1;
+                transform: translate(-15px, -15px) rotate(-8deg) scale(1);
+            }
+            40% { 
+                transform: translate(-35px, -35px) rotate(-12deg) scale(1.1);
+            }
+            70% { 
+                transform: translate(-55px, -55px) rotate(-18deg) scale(1.05);
+            }
+            100% { 
+                transform: translate(-70px, -70px) rotate(-25deg) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes handPullDiagonal2 {
+            0% { 
+                transform: translate(0, 0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { 
+                opacity: 1;
+                transform: translate(15px, 15px) rotate(8deg) scale(1);
+            }
+            40% { 
+                transform: translate(35px, 35px) rotate(12deg) scale(1.1);
+            }
+            70% { 
+                transform: translate(55px, 55px) rotate(18deg) scale(1.05);
+            }
+            100% { 
+                transform: translate(70px, 70px) rotate(25deg) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes stretchInHorizontal {
+            0% { 
+                opacity: 0; 
+                transform: scaleX(0) scaleY(0.2);
+                transform-origin: center center;
+            }
+            20% { 
+                opacity: 1; 
+                transform: scaleX(0.6) scaleY(0.7);
+                transform-origin: center center;
+            }
+            40% { 
+                opacity: 1; 
+                transform: scaleX(0.9) scaleY(0.95);
+                transform-origin: center center;
+            }
+            60% { 
+                opacity: 1; 
+                transform: scaleX(1.02) scaleY(1.01);
+                transform-origin: center center;
+            }
+            80% { 
+                opacity: 1; 
+                transform: scaleX(0.99) scaleY(0.995);
+                transform-origin: center center;
+            }
+            100% { 
+                opacity: 1; 
+                transform: scaleX(1) scaleY(1);
+                transform-origin: center center;
+            }
+        }
+        
+        @keyframes stretchOutHorizontal {
+            0% { 
+                opacity: 1; 
+                transform: scaleX(1) scaleY(1);
+                transform-origin: center center;
+            }
+            15% { 
+                opacity: 0.95; 
+                transform: scaleX(1.02) scaleY(0.9);
+                transform-origin: center center;
+            }
+            35% { 
+                opacity: 0.8; 
+                transform: scaleX(0.95) scaleY(0.7);
+                transform-origin: center center;
+            }
+            55% { 
+                opacity: 0.6; 
+                transform: scaleX(0.7) scaleY(0.4);
+                transform-origin: center center;
+            }
+            75% { 
+                opacity: 0.3; 
+                transform: scaleX(0.4) scaleY(0.2);
+                transform-origin: center center;
+            }
+            90% { 
+                opacity: 0.1; 
+                transform: scaleX(0.1) scaleY(0.1);
+                transform-origin: center center;
+            }
+            100% { 
+                opacity: 0; 
+                transform: scaleX(0) scaleY(0.05);
+                transform-origin: center center;
+            }
+        }
+        
+        @keyframes stretchInVertical {
+            0% { 
+                opacity: 0; 
+                transform: scaleY(0) scaleX(0.2);
+                transform-origin: center center;
+            }
+            20% { 
+                opacity: 1; 
+                transform: scaleY(0.6) scaleX(0.7);
+                transform-origin: center center;
+            }
+            40% { 
+                opacity: 1; 
+                transform: scaleY(0.9) scaleX(0.95);
+                transform-origin: center center;
+            }
+            60% { 
+                opacity: 1; 
+                transform: scaleY(1.02) scaleX(1.01);
+                transform-origin: center center;
+            }
+            80% { 
+                opacity: 1; 
+                transform: scaleY(0.99) scaleX(0.995);
+                transform-origin: center center;
+            }
+            100% { 
+                opacity: 1; 
+                transform: scaleY(1) scaleX(1);
+                transform-origin: center center;
+            }
+        }
+        
+        @keyframes stretchOutVertical {
+            0% { 
+                opacity: 1; 
+                transform: scaleY(1) scaleX(1);
+                transform-origin: center center;
+            }
+            15% { 
+                opacity: 0.95; 
+                transform: scaleY(1.02) scaleX(0.9);
+                transform-origin: center center;
+            }
+            35% { 
+                opacity: 0.8; 
+                transform: scaleY(0.95) scaleX(0.7);
+                transform-origin: center center;
+            }
+            55% { 
+                opacity: 0.6; 
+                transform: scaleY(0.7) scaleX(0.4);
+                transform-origin: center center;
+            }
+            75% { 
+                opacity: 0.3; 
+                transform: scaleY(0.4) scaleX(0.2);
+                transform-origin: center center;
+            }
+            90% { 
+                opacity: 0.1; 
+                transform: scaleY(0.1) scaleX(0.1);
+                transform-origin: center center;
+            }
+            100% { 
+                opacity: 0; 
+                transform: scaleY(0) scaleX(0.05);
+                transform-origin: center center;
+            }
+        }
+        
+        @keyframes stretchInDiagonal {
+            0% { 
+                opacity: 0; 
+                transform: scale(0) rotate(-1deg);
+                transform-origin: center center;
+            }
+            20% { 
+                opacity: 1; 
+                transform: scale(0.6) rotate(-0.5deg);
+                transform-origin: center center;
+            }
+            40% { 
+                opacity: 1; 
+                transform: scale(0.9) rotate(0deg);
+                transform-origin: center center;
+            }
+            60% { 
+                opacity: 1; 
+                transform: scale(1.02) rotate(0.2deg);
+                transform-origin: center center;
+            }
+            80% { 
+                opacity: 1; 
+                transform: scale(0.99) rotate(0.1deg);
+                transform-origin: center center;
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1) rotate(0deg);
+                transform-origin: center center;
+            }
+        }
+        
+        @keyframes stretchOutDiagonal {
+            0% { 
+                opacity: 1; 
+                transform: scale(1) rotate(0deg);
+                transform-origin: center center;
+            }
+            15% { 
+                opacity: 0.95; 
+                transform: scale(1.02) rotate(0.2deg);
+                transform-origin: center center;
+            }
+            35% { 
+                opacity: 0.8; 
+                transform: scale(0.95) rotate(0.5deg);
+                transform-origin: center center;
+            }
+            55% { 
+                opacity: 0.6; 
+                transform: scale(0.7) rotate(0deg);
+                transform-origin: center center;
+            }
+            75% { 
+                opacity: 0.3; 
+                transform: scale(0.4) rotate(-1deg);
+                transform-origin: center center;
+            }
+            90% { 
+                opacity: 0.1; 
+                transform: scale(0.1) rotate(-2deg);
+                transform-origin: center center;
+            }
+            100% { 
+                opacity: 0; 
+                transform: scale(0) rotate(-3deg);
+                transform-origin: center center;
+            }
+        }
+        
+        .stretch-in-horizontal {
+            animation: stretchInHorizontal 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .stretch-out-horizontal {
+            animation: stretchOutHorizontal 0.3s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+        }
+        
+        .stretch-in-vertical {
+            animation: stretchInVertical 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .stretch-out-vertical {
+            animation: stretchOutVertical 0.3s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+        }
+        
+        .stretch-in-diagonal {
+            animation: stretchInDiagonal 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .stretch-out-diagonal {
+            animation: stretchOutDiagonal 0.3s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+        }
+        
+        /* Hand elements */
+        .stretch-hands {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .hand-left {
+            position: absolute;
+            left: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            animation: handPullLeft 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .hand-right {
+            position: absolute;
+            right: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            animation: handPullRight 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .hand-up {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            animation: handPullUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .hand-down {
+            position: absolute;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            animation: handPullDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .hand-diagonal-1 {
+            position: absolute;
+            top: -60px;
+            left: -60px;
+            font-size: 2.5rem;
+            animation: handPullDiagonal1 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .hand-diagonal-2 {
+            position: absolute;
+            bottom: -60px;
+            right: -60px;
+            font-size: 2.5rem;
+            animation: handPullDiagonal2 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .modal-header-glow {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-body-content {
+            animation: contentFadeIn 0.6s ease-out 0.2s both;
+        }
+        
+        @keyframes contentFadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-action-buttons {
+            animation: buttonSlideUp 0.5s ease-out 0.3s both;
+        }
+        
+        @keyframes buttonSlideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 3px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.5);
+            border-radius: 3px;
+            transition: background 0.3s ease;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(107, 114, 128, 0.7);
+        }
+        
+        /* Modal specific scrollbar */
+        .modal-content ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .modal-content ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 3px;
+            margin: 4px 0;
+        }
+        
+        .modal-content ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 3px;
+            transition: background 0.3s ease;
+        }
+        
+        .modal-content ::-webkit-scrollbar-thumb:hover {
+            background: rgba(107, 114, 128, 0.6);
+        }
+    </style>
+</head>
+<body class="h-full bg-gray-50">
+    <main>
+        <!-- Main Content Section -->
+        <section class="py-20 px-4 space-background relative overflow-hidden min-h-full">
+            <!-- Space elements -->
+            <div class="shooting-star"></div>
+            <div class="shooting-star"></div>
+            <div class="shooting-star"></div>
+            <div class="shooting-star"></div>
+            
+            <div class="planet planet-1"></div>
+            <div class="planet planet-2"></div>
+            <div class="planet planet-3"></div>
+            
+            <!-- Additional planets -->
+            <div class="planet" style="width: 50px; height: 50px; background: radial-gradient(circle at 30% 30%, #ffeaa7, #fdcb6e); top: 25%; right: 5%; animation: planet-rotate 22s linear infinite, float 9s ease-in-out infinite; animation-delay: -1s; box-shadow: 0 0 25px rgba(255, 234, 167, 0.4);"></div>
+            
+            <div class="planet" style="width: 35px; height: 35px; background: radial-gradient(circle at 30% 30%, #fd79a8, #e84393); bottom: 15%; right: 40%; animation: planet-rotate 16s linear infinite reverse, float 7s ease-in-out infinite; animation-delay: -3s; box-shadow: 0 0 18px rgba(253, 121, 168, 0.4);"></div>
+            
+            <div class="planet" style="width: 45px; height: 45px; background: radial-gradient(circle at 30% 30%, #00b894, #00a085); top: 70%; right: 20%; animation: planet-rotate 19s linear infinite, float 8s ease-in-out infinite; animation-delay: -2s; box-shadow: 0 0 22px rgba(0, 184, 148, 0.4);"></div>
+            
+            <div class="planet" style="width: 25px; height: 25px; background: radial-gradient(circle at 30% 30%, #e17055, #d63031); top: 40%; left: 25%; animation: planet-rotate 14s linear infinite reverse, float 6s ease-in-out infinite; animation-delay: -4s; box-shadow: 0 0 12px rgba(225, 112, 85, 0.4);"></div>
+            
+            <div class="planet" style="width: 55px; height: 55px; background: radial-gradient(circle at 30% 30%, #81ecec, #00cec9); bottom: 40%; left: 35%; animation: planet-rotate 24s linear infinite, float 10s ease-in-out infinite; animation-delay: -1.5s; box-shadow: 0 0 28px rgba(129, 236, 236, 0.4);"></div>
+            
+            <div class="planet" style="width: 38px; height: 38px; background: radial-gradient(circle at 30% 30%, #fab1a0, #e17055); top: 15%; left: 45%; animation: planet-rotate 17s linear infinite reverse, float 7.5s ease-in-out infinite; animation-delay: -2.5s; box-shadow: 0 0 19px rgba(250, 177, 160, 0.4);"></div>
+            
+            <div class="planet" style="width: 42px; height: 42px; background: radial-gradient(circle at 30% 30%, #fd79a8, #fdcb6e); bottom: 60%; right: 15%; animation: planet-rotate 21s linear infinite, float 8.5s ease-in-out infinite; animation-delay: -3.5s; box-shadow: 0 0 21px rgba(253, 121, 168, 0.3);"></div>
+            
+            <div class="planet" style="width: 28px; height: 28px; background: radial-gradient(circle at 30% 30%, #55a3ff, #2d3436); top: 80%; left: 60%; animation: planet-rotate 13s linear infinite reverse, float 5.5s ease-in-out infinite; animation-delay: -4.5s; box-shadow: 0 0 14px rgba(85, 163, 255, 0.4);"></div>
+            
+            <!-- 20 more planets -->
+            <div class="planet" style="width: 32px; height: 32px; background: radial-gradient(circle at 30% 30%, #ff7675, #d63031); top: 5%; left: 10%; animation: planet-rotate 18s linear infinite, float 6.5s ease-in-out infinite; animation-delay: -5s; box-shadow: 0 0 16px rgba(255, 118, 117, 0.4);"></div>
+            
+            <div class="planet" style="width: 48px; height: 48px; background: radial-gradient(circle at 30% 30%, #6c5ce7, #a29bfe); bottom: 5%; right: 8%; animation: planet-rotate 26s linear infinite reverse, float 9.5s ease-in-out infinite; animation-delay: -6s; box-shadow: 0 0 24px rgba(108, 92, 231, 0.4);"></div>
+            
+            <div class="planet" style="width: 22px; height: 22px; background: radial-gradient(circle at 30% 30%, #00cec9, #55efc4); top: 35%; right: 3%; animation: planet-rotate 12s linear infinite, float 5s ease-in-out infinite; animation-delay: -7s; box-shadow: 0 0 11px rgba(0, 206, 201, 0.4);"></div>
+            
+            <div class="planet" style="width: 40px; height: 40px; background: radial-gradient(circle at 30% 30%, #fdcb6e, #e17055); bottom: 25%; left: 8%; animation: planet-rotate 20s linear infinite reverse, float 8s ease-in-out infinite; animation-delay: -8s; box-shadow: 0 0 20px rgba(253, 203, 110, 0.4);"></div>
+            
+            <div class="planet" style="width: 36px; height: 36px; background: radial-gradient(circle at 30% 30%, #fd79a8, #6c5ce7); top: 60%; left: 2%; animation: planet-rotate 15s linear infinite, float 7s ease-in-out infinite; animation-delay: -9s; box-shadow: 0 0 18px rgba(253, 121, 168, 0.4);"></div>
+            
+            <div class="planet" style="width: 44px; height: 44px; background: radial-gradient(circle at 30% 30%, #74b9ff, #0984e3); top: 8%; right: 25%; animation: planet-rotate 23s linear infinite reverse, float 8.5s ease-in-out infinite; animation-delay: -10s; box-shadow: 0 0 22px rgba(116, 185, 255, 0.4);"></div>
+            
+            <div class="planet" style="width: 26px; height: 26px; background: radial-gradient(circle at 30% 30%, #00b894, #55efc4); bottom: 8%; left: 25%; animation: planet-rotate 11s linear infinite, float 5.5s ease-in-out infinite; animation-delay: -11s; box-shadow: 0 0 13px rgba(0, 184, 148, 0.4);"></div>
+            
+            <div class="planet" style="width: 52px; height: 52px; background: radial-gradient(circle at 30% 30%, #e84393, #fd79a8); top: 45%; right: 35%; animation: planet-rotate 27s linear infinite reverse, float 10s ease-in-out infinite; animation-delay: -12s; box-shadow: 0 0 26px rgba(232, 67, 147, 0.4);"></div>
+            
+            <div class="planet" style="width: 30px; height: 30px; background: radial-gradient(circle at 30% 30%, #fab1a0, #ff7675); bottom: 35%; right: 5%; animation: planet-rotate 13s linear infinite, float 6s ease-in-out infinite; animation-delay: -13s; box-shadow: 0 0 15px rgba(250, 177, 160, 0.4);"></div>
+            
+            <div class="planet" style="width: 38px; height: 38px; background: radial-gradient(circle at 30% 30%, #81ecec, #74b9ff); top: 20%; left: 70%; animation: planet-rotate 16s linear infinite reverse, float 7.5s ease-in-out infinite; animation-delay: -14s; box-shadow: 0 0 19px rgba(129, 236, 236, 0.4);"></div>
+            
+            <div class="planet" style="width: 34px; height: 34px; background: radial-gradient(circle at 30% 30%, #a29bfe, #6c5ce7); bottom: 50%; left: 15%; animation: planet-rotate 14s linear infinite, float 6.5s ease-in-out infinite; animation-delay: -15s; box-shadow: 0 0 17px rgba(162, 155, 254, 0.4);"></div>
+            
+            <div class="planet" style="width: 46px; height: 46px; background: radial-gradient(circle at 30% 30%, #ffeaa7, #fdcb6e); top: 75%; right: 45%; animation: planet-rotate 25s linear infinite reverse, float 9s ease-in-out infinite; animation-delay: -16s; box-shadow: 0 0 23px rgba(255, 234, 167, 0.4);"></div>
+            
+            <div class="planet" style="width: 24px; height: 24px; background: radial-gradient(circle at 30% 30%, #ff6b6b, #ee5a24); top: 55%; left: 80%; animation: planet-rotate 10s linear infinite, float 5s ease-in-out infinite; animation-delay: -17s; box-shadow: 0 0 12px rgba(255, 107, 107, 0.4);"></div>
+            
+            <div class="planet" style="width: 41px; height: 41px; background: radial-gradient(circle at 30% 30%, #00cec9, #00b894); bottom: 70%; right: 30%; animation: planet-rotate 21s linear infinite reverse, float 8s ease-in-out infinite; animation-delay: -18s; box-shadow: 0 0 20px rgba(0, 206, 201, 0.4);"></div>
+            
+            <div class="planet" style="width: 29px; height: 29px; background: radial-gradient(circle at 30% 30%, #e17055, #d63031); top: 30%; left: 55%; animation: planet-rotate 12s linear infinite, float 6s ease-in-out infinite; animation-delay: -19s; box-shadow: 0 0 14px rgba(225, 112, 85, 0.4);"></div>
+            
+            <div class="planet" style="width: 47px; height: 47px; background: radial-gradient(circle at 30% 30%, #fd79a8, #e84393); bottom: 12%; left: 50%; animation: planet-rotate 24s linear infinite reverse, float 9s ease-in-out infinite; animation-delay: -20s; box-shadow: 0 0 23px rgba(253, 121, 168, 0.4);"></div>
+            
+            <div class="planet" style="width: 33px; height: 33px; background: radial-gradient(circle at 30% 30%, #74b9ff, #0984e3); top: 65%; right: 60%; animation: planet-rotate 15s linear infinite, float 7s ease-in-out infinite; animation-delay: -21s; box-shadow: 0 0 16px rgba(116, 185, 255, 0.4);"></div>
+            
+            <div class="planet" style="width: 39px; height: 39px; background: radial-gradient(circle at 30% 30%, #55efc4, #00b894); top: 12%; left: 30%; animation: planet-rotate 18s linear infinite reverse, float 7.5s ease-in-out infinite; animation-delay: -22s; box-shadow: 0 0 19px rgba(85, 239, 196, 0.4);"></div>
+            
+            <div class="planet" style="width: 27px; height: 27px; background: radial-gradient(circle at 30% 30%, #fab1a0, #e17055); bottom: 45%; right: 50%; animation: planet-rotate 11s linear infinite, float 5.5s ease-in-out infinite; animation-delay: -23s; box-shadow: 0 0 13px rgba(250, 177, 160, 0.4);"></div>
+            
+            <div class="planet" style="width: 43px; height: 43px; background: radial-gradient(circle at 30% 30%, #a29bfe, #fd79a8); top: 85%; left: 40%; animation: planet-rotate 22s linear infinite reverse, float 8.5s ease-in-out infinite; animation-delay: -24s; box-shadow: 0 0 21px rgba(162, 155, 254, 0.4);"></div>
+            
+            <div class="nebula nebula-1"></div>
+            <div class="nebula nebula-2"></div>
+            <div class="nebula nebula-3"></div>
+            
+            <div class="max-w-6xl mx-auto relative z-10">
+                <!-- Video Hero Section -->
+                <div class="text-center mb-20 stagger-animation">
+                    <!-- Video Title -->
+                    <h1 class="text-6xl md:text-10xl font-bold text-white mb-6 drop-shadow-lg text-glow floating-element">
+                        🎬 Video
+                    </h1>
+                    
+                    <!-- Video Description -->
+                    <p class="text-sm text-gray-200 mb-12 max-w-2xl mx-auto leading-relaxed">
+                        Các cuộc Cách mạng Công nghiệp là chuỗi các bước ngoặt lịch sử làm thay đổi căn bản cách thức con người sản xuất, 
+                        làm việc và sinh sống. Khởi đầu từ thế kỷ 18 với động cơ hơi nước và sản xuất cơ giới (CMCN 1),
+                        quá trình này tiếp tục với điện, sản xuất dây chuyền (CMCN 2), và sau đó là máy tính cùng Internet (CMCN 3). 
+                        Hiện nay, chúng ta đang ở trong CMCN 4.0, đặc trưng bởi trí tuệ nhân tạo (AI), 
+                        Internet vạn vật (IoT) và sự hội tụ giữa thế giới vật lý và kỹ thuật số. 
+                        Mỗi cuộc cách mạng đều thúc đẩy năng suất lao động, gây ra những thay đổi xã hội sâu sắc, từ đô thị hóa đến việc định hình lại thị trường lao động toàn cầu.
+
+                    </p>
+                    
+                    <!-- Video Player -->
+                    <div class="relative bg-black rounded-2xl overflow-hidden glow-effect mx-auto max-w-3xl mb-8">
+                        <video 
+                            id="heroVideo" 
+                            class="w-full h-auto" 
+                            poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23000'/%3E%3Ctext x='400' y='225' text-anchor='middle' fill='%23fff' font-size='24' font-family='Arial'%3E🎥 Video Sẵn Sàng Phát%3C/text%3E%3C/svg%3E"
+                            controls
+                            preload="metadata"
+                        >
+                            <source src="video/CacMangCongNghiep.mp4" type="video/mp4">
+                            <p class="text-white p-8">Trình duyệt của bạn không hỗ trợ video HTML5.</p>
+                        </video>
+                        
+                        <!-- Custom Play Button Overlay -->
+                        <div id="playOverlay" class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 cursor-pointer">
+                            <button class="play-button bg-red-600 hover:bg-red-700 text-white rounded-full p-6 shadow-2xl">
+                                <svg class="w-16 h-16 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+                        <button class="bg-white text-purple-700 px-8 py-4 rounded-full font-semibold shadow-lg gradient-button">
+                            📱 Chia sẻ video
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold glass-effect gradient-button">
+                            ⭐ Thêm vào yêu thích
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Main Title -->
+                <div class="text-center mb-16 stagger-animation">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4 text-glow">
+                        CÁC CUỘC CÁCH MẠNG CÔNG NGHIỆP
+                    </h2>
+                    <p class="text-xs text-gray-300 mb-6 max-w-2xl mx-auto leading-relaxed">
+                        Các cuộc Cách mạng Công nghiệp là quá trình phát triển vượt bậc của nền sản xuất nhân loại, đánh dấu sự chuyển đổi từ lao động thủ công sang cơ giới hóa, tự động hóa và số hóa.
+                        Mỗi giai đoạn cách mạng đều mở ra một kỷ nguyên mới với những phát minh làm thay đổi sâu sắc đời sống kinh tế, xã hội và khoa học – kỹ thuật của thế giới.
+                    </p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full shadow-lg"></div>
+                    <div class="w-16 h-1 bg-gradient-to-r from-pink-500 to-purple-500 mx-auto rounded-full mt-2 opacity-60"></div>
+                </div>
+                
+                <!-- 4 Content Boxes Grid -->
+                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-12">
+                    <!-- Box 1 -->
+                    <div class="content-box rounded-2xl shadow-lg p-8 stagger-animation">
+                        <div class="flex items-center mb-6">
+                            <div class="w-14 h-14 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg floating-element">
+                                1
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">CUỘC CÁCH MẠNG CÔNG NGHIỆP LẦN THỨ NHẤT (1.0)</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Cuộc Cách mạng Công nghiệp lần thứ nhất (diễn ra chủ yếu từ khoảng 1760 đến 1840) là một bước ngoặt lịch sử vĩ đại, 
+                            khởi nguồn từ Anh trước khi lan ra toàn thế giới.
+                            Đây là quá trình chuyển đổi căn bản từ nền kinh tế dựa trên nông nghiệp 
+                            và sản xuất thủ công sang nền kinh tế dựa trên sản xuất công nghiệp và máy móc.
+                        </p>
+                        <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-full font-semibold gradient-button shadow-lg">
+                            Tìm hiểu thêm
+                        </button>
+                    </div>
+                    
+                    <!-- Box 2 -->
+                    <div class="content-box rounded-2xl shadow-lg p-8 stagger-animation">
+                        <div class="flex items-center mb-6">
+                            <div class="w-14 h-14 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg floating-element" style="animation-delay: -1s;">
+                                2
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">CUỘC CÁCH MẠNG CÔNG NGHIỆP LẦN THỨ HAI (2.0)</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Cuộc Cách mạng Công nghiệp lần thứ hai (diễn ra chủ yếu từ khoảng 1870 đến 1914) là một kỷ nguyên của tăng tốc công nghệ 
+                            và sản xuất, với trung tâm là Hoa Kỳ và Đức.
+                            Đây là quá trình chuyển đổi từ sản xuất cơ khí sang sản xuất hàng loạt trên dây chuyền 
+                            và được thúc đẩy bởi các nguồn năng lượng mới như điện và dầu mỏ.
+                        </p>
+                        <button class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-6 py-3 rounded-full font-semibold gradient-button shadow-lg">
+                            Tìm hiểu thêm
+                        </button>
+                    </div>
+                    
+                    <!-- Box 3 -->
+                    <div class="content-box rounded-2xl shadow-lg p-8 stagger-animation">
+                        <div class="flex items-center mb-6">
+                            <div class="w-14 h-14 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg floating-element" style="animation-delay: -2s;">
+                                3
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">CUỘC CÁCH MẠNG CÔNG NGHIỆP LẦN THỨ BA (3.0)</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Cuộc Cách mạng Công nghiệp lần thứ ba (bắt đầu từ khoảng những năm 1970 và kéo dài đến cuối thế kỷ 20) còn được gọi là Cách mạng Kỹ thuật số (Digital Revolution).
+                                Đây là quá trình chuyển đổi từ công nghệ analog (cơ khí, điện tử) sang công nghệ kỹ thuật số. 
+                                Động lực chính là sự phát triển của máy tính, bán dẫn và Internet, mở ra Kỷ nguyên Thông tin.
+                        </p>
+                        <button class="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-6 py-3 rounded-full font-semibold gradient-button shadow-lg">
+                            Tìm hiểu thêm
+                        </button>
+                    </div>
+                    
+                    <!-- Box 4 -->
+                    <div class="content-box rounded-2xl shadow-lg p-8 stagger-animation">
+                        <div class="flex items-center mb-6">
+                            <div class="w-14 h-14 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg floating-element" style="animation-delay: -3s;">
+                                4
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">CUỘC CÁCH MẠNG CÔNG NGHIỆP LẦN THỨ TƯ (4.0)</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Cuộc Cách mạng Công nghiệp lần thứ tư (Industry 4.0) là giai đoạn đang diễn ra, bắt đầu từ khoảng những năm 2010.
+                            Đây là cuộc cách mạng tập trung vào sự hội tụ và tích hợp giữa các hệ thống vật lý, 
+                            kỹ thuật số và sinh học. Nếu CMCN 3.0 là kỹ thuật số hóa, thì CMCN 4.0 là thông minh hóa và kết nối vạn vật, nơi máy móc có thể giao tiếp, phân tích và tự ra quyết định.
+                        </p>
+                        <button class="bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-3 rounded-full font-semibold gradient-button shadow-lg">
+                            Tìm hiểu thêm
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Box 5 - Centered -->
+                <div class="flex justify-center">
+                    <div class="content-box rounded-2xl shadow-lg p-8 stagger-animation max-w-2xl w-full">
+                        <div class="flex items-center justify-center mb-6">
+                            <div class="w-14 h-14 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg floating-element" style="animation-delay: -4s;">
+                                5
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">CUỘC CÁCH MẠNG CÔNG NGHIỆP LẦN THỨ NĂM (5.0)</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed mb-6 text-center">
+                          Cần phải lưu ý rằng, không giống như 4 cuộc cách mạng trước đã được lịch sử định hình rõ rệt, Cuộc Cách mạng Công nghiệp lần thứ năm (Industry 5.0) là một khái niệm mới và đang phát triển, 
+                          được xem là bước tiến hóa tiếp theo hoặc là sự bổ sung cho CMCN 4.0.
+                            Nó không tập trung vào việc phát minh ra công nghệ hoàn toàn mới, 
+                            mà là sự chuyển đổi về triết lý và mục tiêu, đặt con người trở lại trung tâm của quá trình sản xuất.
+                        </p>
+                        <div class="text-center">
+                            <button class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-8 py-4 rounded-full font-semibold gradient-button shadow-lg text-lg">
+                                Tìm hiểu thêm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box 6 - Tài liệu tham khảo -->
+                <div class="flex justify-center mt-12">
+                    <div class="content-box rounded-2xl shadow-lg p-8 stagger-animation max-w-2xl w-full">
+                        <div class="flex items-center justify-center mb-6">
+                            <div class="w-14 h-14 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg floating-element" style="animation-delay: -5s;">
+                                📚
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">Tài liệu tham khảo</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed mb-6 text-center">
+                            Khám phá bộ sưu tập tài liệu chất lượng cao, hướng dẫn chi tiết và 
+                            các nguồn tham khảo hữu ích để nâng cao kiến thức của bạn.
+                        </p>
+                        <div class="text-center">
+                            <button class="bg-gradient-to-r from-amber-500 to-orange-600 text-white px-8 py-4 rounded-full font-semibold gradient-button shadow-lg text-lg">
+                                📖 Xem tài liệu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+            </div>
+        </section>
+    </main>
+    <!-- Arrow navigation button -->
+        <!-- Arrow navigation button -->
+            <a href="imageIndexpage.html"
+            class="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-pink-500 to-purple-600
+                    rounded-full shadow-2xl flex items-center justify-center cursor-pointer
+                    hover:scale-110 transition-transform duration-300 z-[60] pointer-events-auto"
+            title="Trang tiếp theo" aria-label="Trang tiếp theo">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+            </a>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="fixed inset-0 modal-backdrop z-50 hidden flex items-center justify-center p-4">
+        <div class="modal-content rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl transform" id="modalContent">
+            <!-- Modal Header -->
+            <div class="sticky top-0 modal-header-glow border-b border-gray-200 px-8 py-6 rounded-t-2xl backdrop-filter backdrop-blur-20 z-10">
+                <div class="flex justify-between items-center">
+                    <h2 id="modalTitle" class="text-3xl font-bold text-gray-800 text-glow"></h2>
+                    <button id="closeModal" class="text-gray-500 hover:text-gray-700 text-3xl font-bold transition-all duration-300 hover:scale-110 hover:rotate-90 floating-element">
+                        ×
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="px-8 py-6 relative z-0 max-h-[calc(90vh-140px)] overflow-y-auto" style="scrollbar-width: thin; scrollbar-color: rgba(156, 163, 175, 0.5) transparent;">
+                <div id="modalBody" class="prose max-w-none modal-body-content">
+                    <!-- Content will be inserted here -->
+                </div>
+                
+                <!-- Modal Actions -->
+                <div class="flex gap-4 mt-8 pt-6 border-t border-gray-200 modal-action-buttons">
+                    <button id="modalAction" class="px-8 py-3 rounded-full font-semibold text-white gradient-button shadow-lg">
+                        Hành động
+                    </button>
+                    <button id="closeModalBtn" class="px-8 py-3 rounded-full border-2 border-gray-300 text-gray-700 font-semibold gradient-button glass-effect">
+                        Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Video player functionality
+        const video = document.getElementById('heroVideo');
+        const playOverlay = document.getElementById('playOverlay');
+        
+        // Handle play button click
+        playOverlay.addEventListener('click', function() {
+            video.play();
+            playOverlay.style.display = 'none';
+        });
+        
+        // Show overlay when video is paused
+        video.addEventListener('pause', function() {
+            if (video.currentTime < video.duration) {
+                playOverlay.style.display = 'flex';
+            }
+        });
+        
+        // Hide overlay when video starts playing
+        video.addEventListener('play', function() {
+            playOverlay.style.display = 'none';
+        });
+        
+        // Handle video end
+        video.addEventListener('ended', function() {
+            playOverlay.style.display = 'flex';
+        });
+        
+        // Modal functionality
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalContent = document.getElementById('modalContent');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const modalAction = document.getElementById('modalAction');
+        const closeModal = document.getElementById('closeModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        
+        // Content data for each box
+        const contentData = {
+            1: {
+                title: 'CUỘC CÁCH MẠNG CÔNG NGHIỆP LẦN THỨ NHẤT (1.0)',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-purple-100 to-pink-100 p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold text-purple-800 mb-4">Thời điểm xảy ra</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Khoảng từ cuối thế kỷ 18 đến đầu thế kỷ 19.
+                                </br>
+                               Xuất phát từ Anh với sự ra đời của phát minh như máy dệt tự động, máy hơi nước, và hệ thống sản xuất công nghiệp.
+                            </p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white border border-purple-200 p-4 rounded-lg">
+                                <h4 class="font-semibold text-purple-700 mb-2">✨Sự kiện quan trọng</h4>
+                                <ul class="text-gray-600 space-y-1">
+                                    <li>• Cải tiến công nghệ trong ngành dệt may: Máy hơi nước James Watt được phát minh bởi một nhà phát minh người Scotland đã giúp tăng hiệu suất
+                                        và hiệu quả trong việc sử dụng năng lượng. </li>
+                                        </br> 
+                                    <li>• Xây dựng đường sắt:
+                                        Đường sắt đầu tiên chạy bằng máy hơi nước là "Rocket". 
+                                        Được thiết kế bởi George Stephenson vào năm 1829. </li>
+                                        </br> 
+                                    <li>• Cải tiến trong ngành cơ khí:
+                                        Ngành cơ khí đã được cải tiến và phát triển. 
+                                        Tạo điều kiện thuận lợi cho việc sản xuất lớn quy mô các máy móc 
+                                        và sản phẩm công nghiệp.
+
+
+                                        </li>
+                                </ul>
+                            </div>
+                            <div class="bg-white border border-purple-200 p-4 rounded-lg">
+                                <h4 class="font-semibold text-purple-700 mb-2">Thành Tựu </h4>
+                                <ul class="text-gray-600 space-y-1">
+                                    <li>• Chuyển đổi sản xuất và Tăng trưởng kinh tế:
+                                        Tạo ra cuộc cách mạng từ thủ công sang sản xuất công nghiệp, giúp tăng năng suất, 
+                                        giảm giá thành sản phẩm và kích thích tăng trưởng kinh tế mạnh mẽ.</li>
+                                    </br> 
+                                    <li>• Đô thị hóa:Thúc đẩy sự di cư ồ ạt từ nông thôn ra thành thị để tìm việc,
+                                         dẫn đến sự hình thành và phát triển nhanh chóng của các thành phố, khu công nghiệp. </li>
+
+                                    </br> 
+                                    <li>• Thay đổi lao động và Xã hội: Thay thế lao động truyền thống bằng công việc tập trung tại nhà máy, 
+                                        dẫn đến sự ra đời của giai cấp công nhân và thúc đẩy các ngành công nghiệp cơ khí quy mô lớn.</li>
+                                    </br>    
+                                    <li>• Thay đổi Văn hóa và Lối sống: Tạo ra sự thay đổi sâu sắc trong văn hóa và cuộc sống hàng ngày, 
+                                        đánh dấu bước chuyển đổi từ xã hội nông nghiệp sang xã hội công nghiệp hiện đại.</li>
+
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-6 rounded-5xl">
+                            <h4 class="font-semibold text-gray-800 mb-3">💡Hệ Quả</h4>
+                            <p class="text-gray-600">
+                                Sự phát triển của các khu công nghiệp đã thúc đẩy quá trình đô thị hóa mạnh mẽ do người dân di cư từ nông thôn lên thành thị. 
+                                Nền sản xuất chuyển từ thủ công nhỏ lẻ sang sản xuất bằng máy móc quy mô lớn, 
+                                làm tăng vọt năng suất lao động. 
+                                Điều này cũng làm gia tăng nhanh chóng giai cấp vô sản, 
+                                những người bị bóc lột sức lao động nặng nề với điều kiện làm việc khắc nghiệt (14-16 giờ/ngày) và lương thấp. 
+                                Tức nước vỡ bờ, các phong trào đấu tranh của công nhân như đập phá máy móc và bãi công liên tục nổ ra. 
+                                Giai cấp vô sản dần trở thành một lực lượng chính trị độc lập, 
+                                đòi thay đổi sự thống trị của giai cấp tư sản, làm sâu sắc thêm mâu thuẫn xã hội.
+                            </p>
+                        </div>
+                    </div>
+                `,
+                actionText: 'Đọc xong òiiiii!',
+                gradient: 'from-purple-500 to-pink-500'
+            },
+            2: {
+                title: 'CUỘC CÁCH MẠNG CÔNG NGHIỆP LẦN THỨ HAI (2.0)',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-blue-100 to-cyan-100 p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold text-blue-800 mb-4">Thời điểm xảy ra</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Khoảng thập kỷ 1870 - 1914. <br/> 
+                                Đức thay thế Anh quốc trở thành quốc gia dẫn đầu Châu Âu về công nghiệp.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-white border-l-4 border-blue-500 p-6">
+                            <h4 class="font-semibold text-blue-700 mb-3">Sự kiện quan trọng</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-start space-x-3">
+                                    <span class="bg-blue-100 text-blue-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
+                                    <p class="text-gray-600">Cải tiến công nghệ điện: Cuối thế kỷ 19, công nghệ điện đã phát triển mạnh mẽ. 
+                                        Thomas Edison và Nikola Tesla đã phát minh đèn bóng đèn và hệ thống điện xoay chiều.</p>
+                                          
+                                </div>
+
+                                <div class="flex items-start space-x-3">
+                                    <span class="bg-blue-100 text-blue-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
+                                    <p class="text-gray-600">Phát triển ngành thép: Sự phát triển ngành công nghiệp thép đã định hình CMCN II. 
+                                        Quy trình sản xuất thép Thomas đã giúp giảm chi phí sản xuất thép, 
+                                        tăng cường khả năng sản xuất hàng loạt lớn. </p>
+                                </div>
+
+                                <div class="flex items-start space-x-3">
+                                    <span class="bg-blue-100 text-blue-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">3</span>
+                                    <p class="text-gray-600">Phát triển ngành dầu mỏ: Sự khai thác, sử dụng dầu mỏ phát triển mạnh mẽ. 
+                                        Đặc biệt sau khi dầu mỏ được tìm thấy ở Mỹ và Châu Âu. </p>
+                                </div>
+
+                                
+                                <div class="flex items-start space-x-3">
+                                    <span class="bg-blue-100 text-blue-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">4</span>
+                                    <p class="text-gray-600">Cải tiến trong giao thông vận tải: Đường sắt và 
+                                        các phương tiện vận tải đường thủy giúp mở rộng thị trường và di chuyển hàng hóa nhanh chóng và hiệu quả hơn. </p>
+                                </div>
+
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-xl">
+                            <h4 class="font-semibold text-blue-800 mb-3">Kết quả đạt được</h4>
+                            <p class="text-gray-600 mb-4">
+                                - Sự phát triển mạnh mẽ của công nghiệp lớn: thép, hóa chất, điện, 
+                                và dầu mỏ đã phát triển mạnh. 
+                                Mở ra nhiều cơ hội mới và đóng góp lớn cho sự phát triển kinh tế.
+                                <br/>
+                                <br/>
+
+                                - Tăng năng suất và giảm chi phí: Đẩy mạnh việc sử dụng các phương tiện công nghệ tiên tiến. 
+                                Như máy móc tự động và tự động hóa trong sản xuất. Từ đó tăng cường năng suất và giảm chi phí cho sản phẩm. 
+                                <br/>
+                                <br/>
+
+                                - Sự thay đổi xã hội và lao động: sự di cư đáng kể từ nông thôn vào thành thị. 
+                                Tạo thành lực lượng lao động công nghiệp mới. Điều này đã thay đổi cơ cấu xã hội và tổ chức lao động. 
+                                Giúp hình thành giai cấp công nhân mạnh mẽ hơn và yêu cầu quyền lợi lao động được bảo vệ.
+                                <br/>
+                                <br/>
+
+                                - Sự thúc đẩy cải tiến công nghệ: nhiều phát minh và 
+                                khám phá mới đã được thực hiện trong các lĩnh vực khác nhau, 
+                                đưa ngành công nghiệp vào một thời kỳ tiến bộ và phát triển nhanh chóng
+                                <br/>
+                                <br/>
+
+                                - Tăng trưởng kinh tế và thị trường toàn cầu: 
+                                Các quốc gia trở thành phụ thuộc vào nhau hơn trong việc trao đổi hàng hóa và dịch vụ, mở ra kỷ nguyên của thương mại quốc tế.
+                                <br/>
+                                <br/>
+                            </p>
+                            
+
+                            <div class="bg-white p-4 rounded-lg border border-blue-200">
+                                <p class="text-blue-700 font-medium">Hệ Quả</p>
+                                <p class="text-gray-500 text-sm mt-1">Hệ quả của Cách mạng Công nghiệp II rất phức tạp. 
+                                    Lực lượng lao động công nghiệp tăng vọt, dẫn đến các vấn đề xã hội như thất nghiệp và lương thấp, 
+                                    đồng thời thúc đẩy các tổ chức công đoàn lớn mạnh. Phụ nữ và lao động trẻ bắt đầu tham gia vào các nhà máy, 
+                                    làm thay đổi vai trò xã hội truyền thống. 
+                                    Cuộc cách mạng này cũng gây ra bùng nổ dân số, nhưng mặt trái là tình trạng ô nhiễm môi trường nghiêm trọng do phát triển công nghiệp ồ ạt.</p>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                actionText: 'Đã đọc xong',
+                gradient: 'from-blue-500 to-cyan-500'
+            },
+            3: {
+                title: 'CUỘC CÁCH MẠNG CÔNG NGHIỆP LẦN THỨ BA (3.0)',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-green-100 to-emerald-100 p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold text-green-800 mb-4">Thời điểm xảy ra</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Khoảng 1950 đến 1970
+                                <br/>
+                                Bóng bán dẫn được phát minh bởi John Bardeen và 
+                                Walter Houser Brattain đã mở đầu cho cuộc cách mạng công nghiệp này. 
+
+                            </p>
+                        </div>    
+
+
+                        <div class="bg-green-50 border border-green-200 p-6 rounded-xl">
+                            <h4 class="font-semibold text-green-800 mb-3">Sự kiện quan trọng</h4>
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-gray-700">Công nghệ thông tin và viễn thông: 
+                                        Việc phát triển các máy tính và công nghệ điện tử đã mở ra một loạt cơ hội mới trong truyền thông, giao tiếp, và quản lý thông tin.</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-gray-700">Sự xuất hiện của dây chuyền sản xuất: 
+                                        Mô hình dây chuyền sản xuất đã trở thành xu hướng trong sản xuất công nghiệp</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-gray-700">Sự phát triển của ô tô và hàng không: Xe ô tô và máy bay là phương tiện vận chuyển chủ chốt. 
+                                        Thúc đẩy sự di chuyển và thương mại trên toàn cầu.</span>
+                                </div>
+
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-gray-700">Sự bùng nổ của kỹ thuật điện tử: Việc phát triển máy tính, TV, đèn chiếu sáng, 
+                                        và các thiết bị điện tử khác đã thay đổi cuộc sống hàng ngày của con người.</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        
+                        <div> <h4 class="font-semibold text-green-700 mb-3">Thành tựu</h4> </div>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white p-4 rounded-lg border border-green-200 text-center">
+                                <h5 class="font-semibold text-green-700">Sự phát triển của năng lượng tái tạo: </h5>
+                                <p class="text-gray-600 text-sm mt-1"> 
+                                    thúc đẩy các nguồn năng lượng tái tạo như điện mặt trời và gió. 
+                                    Điều này đã đóng góp tích cực cho việc giảm thải khí nhà kính và bảo vệ môi trường.
+                                    </p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-green-200 text-center">
+
+                                <h5 class="font-semibold text-green-700">Sự phát triển của công nghiệp ô tô và hàng không: 
+                                    </h5>
+                                    <p class="text-gray-600 text-sm mt-1"> 
+                                    Xe ô tô và máy bay trở thành phương tiện vận chuyển chủ chốt. 
+                                    Mở rộng phạm vi di chuyển và thương mại trên toàn cầu.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-green-200 text-center">
+                                <h5 class="font-semibold text-green-700">Giai cấp công nhân và đấu tranh lao động:</h5>
+                                <p class="text-gray-600 text-sm mt-1"> 
+                                    Các nhà máy và nhà xưởng thường có điều kiện lao động khắc nghiệt.
+                                     Dẫn đến công nhân đòi hỏi điều kiện làm việc tốt, tiền lương cao hơn, quyền lợi bảo vệ.</p>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-lg border border-green-200 text-center">
+                                <h5 class="font-semibold text-green-700">Mở rộng thị trường toàn cầu: </h5>
+
+                                    <p class="text-gray-600 text-sm mt-1"> 
+                                    gia tăng mạnh mẽ sự liên kết và trao đổi kinh tế toàn cầu. 
+                                    Thúc đẩy thương mại, hợp tác quốc tế mở ra nhiều cơ hội kinh doanh và phát triển.</p>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-lg border border-green-200 text-center">
+                                <h5 class="font-semibold text-green-700">Cải tiến y tế và chăm sóc sức khỏe: </h5>
+
+                                    <p class="text-gray-600 text-sm mt-1"> 
+                                    Tiến bộ trong y học, thuốc men, các thiết bị y tế. Giúp cứu sống và nâng cao chất lượng cuộc sống.</p>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-lg border border-green-200 text-center">
+                                <h5 class="font-semibold text-green-700">Cách mạng điện tử, công nghệ thông tin và viễn thông:</h5>
+
+                                    <p class="text-gray-600 text-sm mt-1"> 
+                                    Máy tính, Internet và điện thoại di động đã thay đổi cách con người làm việc, học tập và giao tiếp. 
+                                    Các sản phẩm điện tử tiêu dùng như TV, radio, máy tính cá nhân, điện thoại di động đã trở thành phổ biến và không thể thiếu trong cuộc sống hàng ngày.</p>
+                            </div>
+
+                            
+
+                        </div>
+                        
+                        <div class="bg-white border border-green-200 p-6 rounded-xl">
+                            <h4 class="font-semibold text-green-800 mb-3">Hệ quả</h4>
+                            <p class="text-gray-600">
+                                Cuộc cách mạng này đã làm thay đổi sâu sắc xã hội và văn hóa, 
+                                với Internet và mạng xã hội tạo ra cách giao tiếp và trao đổi thông tin mới. 
+                                Nó cũng thúc đẩy tỷ lệ đô thị hóa tăng cao khi người dân di cư đến các thành phố lớn để tìm kiếm cơ hội. 
+                                Tuy nhiên, sự phát triển công nghiệp và công nghệ đã gây ra các vấn đề môi trường nghiêm trọng, đặt ra thách thức lớn về bền vững. 
+                                Bất bình đẳng giai cấp và chia rẽ xã hội cũng gia tăng, đồng thời, 
+                                tự động hóa và công nghệ thông tin bắt đầu thay thế nhiều công việc truyền thống.
+                            </p>
+                        </div>
+                    </div>
+                `,
+                actionText: 'Hơi nhiều chữ týyyy @_@!',
+                gradient: 'from-green-500 to-emerald-500'
+            },
+            4: {
+                title: 'CUỘC CÁCH MẠNG CÔNG NGHIỆP LẦN THỨ TƯ (4.0)',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-orange-100 to-red-100 p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold text-orange-800 mb-4">Thời điểm xảy ra</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                - 2011 đến nay <br/>
+                                - Một nhóm nhà khoa học người Đức đã phát triển nên một chiến lược kỹ thuật cao nhằm mục đích phục vụ cho chính phủ Chính phủ Đức năm 2011. Đây có thể được coi là khởi nguồn cho cuộc cách mạng công nghiệp IV này. 
+                            </p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white border border-orange-200 p-6 rounded-xl">
+                                <h4 class="font-semibold text-orange-700 mb-4">Sự kiện quan trọng </h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-gray-700">- Phát triển của công nghệ số: Sự gia tăng mạnh mẽ về công nghệ số, Internet và 
+                                            viễn thông đã mở ra nhiều cơ hội mới cho việc kết nối và trao đổi thông tin toàn cầu</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-gray-700">- Tự động hóa và robot: Sự phát triển của robot và hệ thống tự động hóa đã thay đổi cách sản xuất và dịch vụ, 
+                                            giúp tăng năng suất và giảm chi phí.</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+
+                                        <span class="text-gray-700">- Trí tuệ nhân tạo và máy học: Sự phát triển nhanh chóng của trí tuệ nhân tạo (AI) 
+                                            và máy học đã giúp tăng cường khả năng tính toán và xử lý thông tin, 
+                                            tạo ra các ứng dụng mới trong nhiều lĩnh vực và thúc đẩy sự tự động hóa.</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-gray-700">- Internet of Things (IoT): IoT cho phép các thiết bị và máy móc kết nối và trao đổi dữ liệu thông qua internet, 
+                                            mở ra cơ hội cho tương tác thông minh và tự động trong cuộc sống hàng ngày.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                             <div class="bg-white border border-purple-200 p-4 rounded-lg">
+                                <h4 class="font-semibold text-purple-700 mb-2">Thành Tựu </h4>
+                                <ul class="text-gray-600 space-y-1">
+                                    <li>• Khả năng tương tác cao: con người không chỉ tương tác với con người. 
+                                        Chúng ta còn tương tác với robot, điều khiển hệ thống vật lý thông qua mạng. 
+                                        Đồng thời quản lý thông tin doanh nghiệp cũng như sản phẩm bằng những cái click chuột. </li>
+                                    </br> 
+                                    <li>• Phân tầng: con người ngày nay có thể thiết kế các quy trình tự quản lý cho doanh nghiệp. 
+                                        Với những yếu tố vật lý, không gian mạng, khả năng đưa ra quyết định một cách tự chủ. </li>
+
+                                    </br> 
+                                    <li>• Ảo hóa: khả năng tạo ra một bản sao ảo bằng cách thu thập dữ liệu. Từ đó mô hình hóa các quy trình công nghiệp vật lý. 
+                                        Điều này giúp chúng ta thu được các mô hình nhà máy ảo và mô phỏng. 
+                                        Cho phép chúng ta dễ dàng kiểm tra, đánh giá và cải tiến các quy trình hiệu quả, tiết kiệm thời gian.</li>
+                                    </br>    
+                                    <li>• Khả năng mở rộng: ngành công nghiệp và kinh doanh có tính linh hoạt. 
+                                        Nhằm thích ứng với nhu cầu của người dùng. 
+                                        Với khả năng mở rộng kỹ thuật hệ thống nhằm đáp ứng nhu cầu phát triển kinh doanh trong từng trường hợp</li>
+
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-orange-50 border border-orange-200 p-6 rounded-xl">
+                            <h4 class="font-semibold text-orange-800 mb-3">Hệ quả</h4>
+                            <p class="text-gray-600 mb-4">
+                                Cuộc cách mạng này đặt ra mối quan tâm lớn về an ninh mạng và quyền riêng tư, do mọi dữ liệu đều được số hóa và các thiết bị IoT dễ bị tấn công, 
+                                có nguy cơ rò rỉ thông tin mật. 
+                                Để thích ứng, kỹ năng và giáo dục đòi hỏi phải thay đổi, con người cần liên tục cập nhật để bắt kịp công nghệ. 
+                                Ngoài ra, máy móc vẫn có hạn chế, và việc quá phụ thuộc vào công nghệ có thể gây tổn hại nghiêm trọng cho doanh nghiệp khi xảy ra sự cố.
+                            </p>
+                        </div>
+                    </div>
+                `,
+                actionText: 'Hay quá bạn ơiiiii!',
+                gradient: 'from-orange-500 to-red-500'
+            },
+            5: {
+                title: 'CUỘC CÁCH MẠNG CÔNG NGHIỆP LẦN THỨ NĂM (5.0)',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-indigo-100 to-purple-100 p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold text-indigo-800 mb-4">Thời điểm</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                               - Đang diễn ra. <br/>    
+                               - Công nghiệp 5.0 phản ánh sự chuyển đổi từ tập trung giá trị kinh tế sang giá trị xã hội. Sự chuyển đổi tập trung từ phúc lợi sang sự thịnh vượng. 
+                               
+                            </p>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-xl border border-indigo-200">
+                            <h4 class="font-semibold text-indigo-800 mb-4">Đặc điểm nổi bật</h4>
+                            <p class="text-gray-700 leading-relaxed">
+                                CMCN 5.0 là khái niệm về sự hợp tác giữa con người với robot và máy móc thông minh, giúp con người làm việc hiệu quả và nhanh chóng hơn. 
+                                Nó xây dựng trên nền tảng các công nghệ của 4.0 (như AI, IoT, Big Data) nhưng bổ sung thêm "yếu tố con người" làm trung tâm. 
+                                Theo Liên minh Châu Âu, 5.0 là một tầm nhìn mở rộng, vượt xa mục tiêu hiệu quả và năng suất đơn thuần, 
+                                mà còn nhấn mạnh đến vai trò và đóng góp tích cực của ngành công nghiệp đối với xã hội.
+                                </p>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-xl border border-indigo-200">
+                            <h4 class="font-semibold text-indigo-800 mb-4">5.0 nhằm hỗ trợ con người, không thay thế con người</h4>
+                            <p class="text-gray-700 leading-relaxed">
+                                CMCN 5.0 đặt mục tiêu hỗ trợ con người, chứ không phải thay thế họ. 
+                                Các nhà sản xuất nhận ra giá trị không thể thay thế của trực giác và khả năng giải quyết vấn đề của con người. 
+                                Trong khi robot vượt trội về tính nhất quán và độ chính xác, chúng lại thiếu sự linh hoạt, 
+                                khả năng thích nghi và tư duy phản biện. Do đó, mô hình 5.0 tập trung vào sự hợp tác để robot có thể hỗ trợ con người làm việc tốt hơn. 
+                                Thuật ngữ "cobots" (robot hợp tác) được sử dụng để nhấn mạnh tầm quan trọng của con người trong mối quan hệ công nghệ này.
+                                </p>
+                        </div>
+
+
+                         <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-xl border border-indigo-200">
+                            <h4 class="font-semibold text-indigo-800 mb-4">Trong 5.0 sẽ tìm sự cân bằng tối ưu giữa hiệu quả và năng suất</h4>
+                            <p class="text-gray-700 leading-relaxed">
+                                Mục tiêu của 4.0 là kết nối máy móc và hệ thống để tối ưu hóa hiệu suất cực đại. 5.0 đưa điều này đi xa hơn, tập trung vào việc hoàn thiện sự tương tác hợp tác giữa con người và máy móc. 
+                                Trong sản xuất, robot giải phóng con người khỏi công việc nặng nhọc, cho phép họ tập trung vào các nhiệm vụ phức tạp hơn. 
+                                5.0 nhấn mạnh rằng con người và máy móc phải được kết nối chặt chẽ để đáp ứng sự phức tạp trong tương lai, 
+                                nhất là nhu cầu tùy chỉnh sản phẩm ngày càng tăng, thông qua các quy trình được robot tối ưu hóa.
+                                </p>
+                        </div>
+                        
+                        
+                    </div>
+                `,
+                actionText: "Đón chờ thêm nhée!",
+                gradient: 'from-indigo-500 to-purple-600'
+            },
+            6: {
+                title: 'Thư viện tài liệu tham khảo',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-amber-100 to-orange-100 p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold text-amber-800 mb-4">📚 Kho tài liệu phong phú</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Nơi đây là nguồn tài liệu mình tham khảo để tìm hiểu sâu hơn về các cuộc cách mạng công nghiệp. 
+                                Bao gồm các bài viết, sách, video hướng dẫn và các liên kết hữu ích khác.
+                            </p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white border border-amber-200 p-6 rounded-xl">
+                                <h4 class="font-semibold text-amber-700 mb-4 flex items-center">
+                                    <span class="text-2xl mr-2">📖</span>
+                                    Tài liệu học tập
+                                </h4>
+                                <div class="space-y-3">
+                                    <a href="https://www.studocu.vn/vn/document/truong-dai-hoc-kinh-te-thanh-pho-ho-chi-minh/luat-kinh-doanh/6111-khai-quat-ve-cach-mang-cong-nghiep/23650010" target="_blank" rel="noopener noreferrer" class="block bg-amber-50 hover:bg-amber-100 p-3 rounded-lg border border-amber-200 transition-colors">
+                                        <div class="font-medium text-amber-800">Hướng dẫn cơ bản</div>
+                                        <div class="text-sm text-gray-600">Tài liệu nhập môn về CMCN</div>
+                                        <div class="text-xs text-amber-600 mt-1">📄Studocu </div>
+                                    </a>
+                                    <a href="https://www.tapchicongsan.org.vn/web/guest/the-gioi-van-de-su-kien/-/2018/825809/tac-dong-cua-cuoc-cach-mang-cong-nghiep-lan-thu-tu-den-the-gioi%2C-khu-vuc-va-viet-nam.aspx" target="_blank" rel="noopener noreferrer" class="block bg-amber-50 hover:bg-amber-100 p-3 rounded-lg border border-amber-200 transition-colors">
+                                        <div class="font-medium text-amber-800">Hướng dẫn cơ bản</div>
+                                        <div class="text-sm text-gray-600">Tác động của CMCN 4.0</div>
+                                        <div class="text-xs text-amber-600 mt-1">📄Tạp chí cộng sản </div>
+                                    </a>
+                                    <a href="https://algo.edu.vn/tong-hop-vi/qua-trinh-phat-trien-uqua-tung-cuoc-cach-mang-cong-nghiep/" target="_blank" rel="noopener noreferrer" class="block bg-amber-50 hover:bg-amber-100 p-3 rounded-lg border border-amber-200 transition-colors">
+                                        <div class="font-medium text-amber-800">Hướng dẫn cơ bản</div>
+                                        <div class="text-sm text-gray-600">Tài liệu CMCN </div>
+                                        <div class="text-xs text-amber-600 mt-1">📄Edu </div>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white border border-amber-200 p-6 rounded-xl">
+                                <h4 class="font-semibold text-amber-700 mb-4 flex items-center">
+                                    <span class="text-2xl mr-2">🎥</span>
+                                    Video tham khảo
+                                </h4>
+                                <div class="space-y-3">
+                                    <a href="https://www.youtube.com/@ezsu" target="_blank" rel="noopener noreferrer" class="block bg-amber-50 hover:bg-amber-100 p-3 rounded-lg border border-amber-200 transition-colors">
+                                        <div class="font-medium text-amber-800">Video lý thuyết</div>
+                                        <div class="text-sm text-gray-600">Tóm tắt về 4 cuộc cách mạng công nghiệp</div>
+                                        <div class="text-xs text-amber-600 mt-1">🎬 Video • 8 phút</div>
+                                    </a>
+                                    <a href="https://youtu.be/-GWj0WkYp9A?si=2X10z_Zw0IfiKa0m" target="_blank" rel="noopener noreferrer" class="block bg-amber-50 hover:bg-amber-100 p-3 rounded-lg border border-amber-200 transition-colors">
+                                        <div class="font-medium text-amber-800">Video lý thuyết</div>
+                                        <div class="text-sm text-gray-600">4 Cuộc Cách Mạng Công Nghiệp Làm Thay Đổi Thế Giới</div>
+                                        <div class="text-xs text-amber-600 mt-1">🎬 Video • 11 phút</div>
+                                    </a>
+                                    <a href="https://www.youtube.com/watch?v=36dG-jzDDqk" target="_blank" rel="noopener noreferrer" class="block bg-amber-50 hover:bg-amber-100 p-3 rounded-lg border border-amber-200 transition-colors">
+                                        <div class="font-medium text-amber-800">Video lý thuyết</div>
+                                        <div class="text-sm text-gray-600">7 tác động tiêu cực của cuộc Cách mạng công nghiệp</div>
+                                        <div class="text-xs text-amber-600 mt-1">🎬 Video • 9 phút</div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-6 rounded-xl border border-amber-200">
+                            <h4 class="font-semibold text-amber-800 mb-4">🔗 Liên kết hữu ích</h4>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <a href="https://github.com/NguyenGiap2804/cmcn" target="_blank" rel="noopener noreferrer" class="bg-white p-4 rounded-lg border border-amber-200 hover:border-amber-400 transition-colors text-center">
+                                    <div class="text-2xl mb-2">💻</div>
+                                    <div class="font-medium text-amber-800">GitHub Repository</div>
+                                    <div class="text-sm text-gray-600">Nơi dựng thành web sau code</div>
+                                </a>
+                                <a href="https://docs.google.com/document/d/1USqNWTh-RbRuAZQ5-Uy_MDAaHEV0X2RXm9jPCAZGwYo/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="bg-white p-4 rounded-lg border border-amber-200 hover:border-amber-400 transition-colors text-center">
+                                    <div class="text-2xl mb-2">📋</div>
+                                    <div class="font-medium text-amber-800">API Documentation</div>
+                                    <div class="text-sm text-gray-600">Tài liệu làm và dựng video</div>
+                                </a>
+                                <a href="https://drive.google.com/drive/folders/1ErHVuKIGTcGsuGJuk4qjNzjaYDg9ViC8?usp=sharing" target="_blank" rel="noopener noreferrer" class="bg-white p-4 rounded-lg border border-amber-200 hover:border-amber-400 transition-colors text-center">
+                                    <div class="text-2xl mb-2">👥</div>
+                                    <div class="font-medium text-amber-800">Driver</div>
+                                    <div class="text-sm text-gray-600">Phần 1 và 2 của video</div>
+                                </a>
+                            </div>
+                        </div>
+                        
+                    </div>
+                `,
+                actionText: 'Hehe đã cre tài liệu nè!',
+                gradient: 'from-amber-500 to-orange-600'
+            }
+      
+
+
+        };
+        
+        // Function to open modal with stretch effect
+        function openModal(contentId) {
+            const data = contentData[contentId];
+            modalTitle.textContent = data.title;
+            modalBody.innerHTML = data.content;
+            modalAction.textContent = data.actionText;
+            modalAction.className = `px-8 py-3 rounded-full font-semibold text-white transition-colors bg-gradient-to-r ${data.gradient} hover:opacity-90 gradient-button shadow-lg`;
+            
+            // Determine stretch direction based on content ID
+            let stretchDirection, handElements;
+            switch(contentId) {
+                case 1:
+                    stretchDirection = 'stretch-in-horizontal';
+                    handElements = ['👈', '👉'];
+                    break;
+                case 2:
+                    stretchDirection = 'stretch-in-horizontal';
+                    handElements = ['👈', '👉'];
+                    break;
+                case 3:
+                    stretchDirection = 'stretch-in-vertical';
+                    handElements = ['👆', '👇'];
+                    break;
+                case 4:
+                    stretchDirection = 'stretch-in-vertical';
+                    handElements = ['👆', '👇'];
+                    break;
+                case 5:
+                    stretchDirection = 'stretch-in-diagonal';
+                    handElements = ['👆', '👇'];
+                    break;
+                default:
+                    stretchDirection = 'stretch-in-horizontal';
+                    handElements = ['👈', '👉'];
+            }
+            
+            // Reset any previous animations
+            modalContent.className = 'modal-content rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl transform';
+            modalOverlay.classList.remove('hidden');
+            
+            // Store current stretch direction for closing
+            modalContent.dataset.stretchDirection = stretchDirection;
+            
+            // Create and add hand elements
+            const existingHands = modalContent.querySelectorAll('.stretch-hands');
+            existingHands.forEach(hand => hand.remove());
+            
+            const handsContainer = document.createElement('div');
+            handsContainer.className = 'stretch-hands';
+            
+            if (stretchDirection === 'stretch-in-horizontal') {
+                const leftHand = document.createElement('div');
+                leftHand.className = 'hand-left';
+                leftHand.textContent = handElements[0];
+                
+                const rightHand = document.createElement('div');
+                rightHand.className = 'hand-right';
+                rightHand.textContent = handElements[1];
+                
+                handsContainer.appendChild(leftHand);
+                handsContainer.appendChild(rightHand);
+            } else if (stretchDirection === 'stretch-in-vertical') {
+                const upHand = document.createElement('div');
+                upHand.className = 'hand-up';
+                upHand.textContent = handElements[0];
+                
+                const downHand = document.createElement('div');
+                downHand.className = 'hand-down';
+                downHand.textContent = handElements[1];
+                
+                handsContainer.appendChild(upHand);
+                handsContainer.appendChild(downHand);
+            } else if (stretchDirection === 'stretch-in-diagonal') {
+                const diagonal1Hand = document.createElement('div');
+                diagonal1Hand.className = 'hand-diagonal-1';
+                diagonal1Hand.textContent = '👆';
+                
+                const diagonal2Hand = document.createElement('div');
+                diagonal2Hand.className = 'hand-diagonal-2';
+                diagonal2Hand.textContent = '👇';
+                
+                handsContainer.appendChild(diagonal1Hand);
+                handsContainer.appendChild(diagonal2Hand);
+            }
+            
+            modalContent.appendChild(handsContainer);
+            
+            // Trigger reflow to ensure the modal is visible before animation
+            modalOverlay.offsetHeight;
+            
+            // Add stretch-in animation
+            modalContent.classList.add(stretchDirection);
+            
+            // Remove hands after animation completes
+            setTimeout(() => {
+                const hands = modalContent.querySelector('.stretch-hands');
+                if (hands) {
+                    hands.remove();
+                }
+            }, 450);
+            
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Function to close modal with stretch effect
+        function closeModalFunc() {
+            // Get the stretch direction used for opening
+            const stretchDirection = modalContent.dataset.stretchDirection || 'stretch-in-horizontal';
+            
+            // Determine corresponding stretch-out direction
+            let stretchOutDirection;
+            switch(stretchDirection) {
+                case 'stretch-in-horizontal':
+                    stretchOutDirection = 'stretch-out-horizontal';
+                    break;
+                case 'stretch-in-vertical':
+                    stretchOutDirection = 'stretch-out-vertical';
+                    break;
+                case 'stretch-in-diagonal':
+                    stretchOutDirection = 'stretch-out-diagonal';
+                    break;
+                default:
+                    stretchOutDirection = 'stretch-out-horizontal';
+            }
+            
+            // Remove stretch-in classes and add stretch-out animation
+            modalContent.className = 'modal-content rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl transform';
+            modalContent.classList.add(stretchOutDirection);
+            
+            // Hide modal after animation completes
+            setTimeout(() => {
+                modalOverlay.classList.add('hidden');
+                modalContent.className = 'modal-content rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl transform';
+            }, 300);
+            
+            // Restore body scroll
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Event listeners for modal
+        closeModal.addEventListener('click', closeModalFunc);
+        closeModalBtn.addEventListener('click', closeModalFunc);
+        
+        // Close modal when clicking overlay
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) {
+                closeModalFunc();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !modalOverlay.classList.contains('hidden')) {
+                closeModalFunc();
+            }
+        });
+        
+        // Add event listeners to content box buttons
+        document.querySelectorAll('.content-box button').forEach((button, index) => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                openModal(index + 1);
+            });
+        });
+        
+        // Modal action button functionality
+        modalAction.addEventListener('click', function(e) {
+            e.preventDefault();
+            // You can add specific actions for each content here
+            alert('Cảm ơn bạn đã đọc hết nội dung! Bạn đẹp trai/xinh gái vch! 😊');
+            closeModalFunc();
+        });
+        
+        // Share functionality
+        document.querySelector('.bg-white.text-purple-700').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Video Đặc Biệt',
+                    text: 'Xem video tuyệt vời này!',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                const url = window.location.href;
+                navigator.clipboard.writeText(url).then(() => {
+                    alert('Đã sao chép link video vào clipboard!');
+                });
+            }
+        });
+        
+        // Favorite functionality
+        document.querySelector('.border-2.border-white.text-white').addEventListener('click', function(e) {
+            e.preventDefault();
+            const button = this;
+            const isLiked = button.classList.contains('liked');
+            
+            if (isLiked) {
+                button.classList.remove('liked', 'bg-white', 'text-purple-700');
+                button.classList.add('border-2', 'border-white', 'text-white');
+                button.innerHTML = '⭐ Thêm vào yêu thích';
+            } else {
+                button.classList.add('liked', 'bg-white', 'text-purple-700');
+                button.classList.remove('border-2', 'border-white', 'text-white');
+                button.innerHTML = '❤️ Đã thích';
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'993c9e5295070a04',t:'MTc2MTM0MTg3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
